@@ -17,6 +17,7 @@ on:
           - "live"
           - "survey"
           - "recon"
+          - "relay"
       stay_seconds:
         description: "Stay duration in seconds (task live only)"
         type: string
@@ -34,14 +35,15 @@ permissions:
   contents: write
 
 # Shares state with the block workflow, so the two must never run at the same time.
+# The relay task shares the relay workflow's group instead (separate files, same tailnet node).
 concurrency:
-  group: seminar-block
+  group: ${{ inputs.task == 'relay' && 'relay' || 'seminar-block' }}
   cancel-in-progress: false
 
 jobs:
   manual-run:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 30
 
     steps:
       # Check out the branch tip at job start, not the commit at dispatch time:
@@ -66,3 +68,6 @@ jobs:
           claude_routine_url: ${{ secrets.CLAUDE_ROUTINE_URL }}
           claude_routine_token: ${{ secrets.CLAUDE_ROUTINE_TOKEN }}
           artifact_passphrase: ${{ secrets.ARTIFACT_PASSPHRASE }}
+          ts_oauth_secret: ${{ secrets.TS_OAUTH_SECRET }}
+          ts_exit_node: ${{ secrets.TS_EXIT_NODE }}
+          openrouter_api_key: ${{ secrets.OPENROUTER_API_KEY }}
