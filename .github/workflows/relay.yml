@@ -5,6 +5,11 @@ name: relay
 # No schedule trigger: runs are dispatched externally or by hand.
 on:
   workflow_dispatch:
+    inputs:
+      routine:
+        description: "Start the maintenance session if the run needs one (turn off when a session dispatched this run)"
+        type: boolean
+        default: true
 
 permissions:
   contents: write
@@ -33,6 +38,7 @@ jobs:
       - name: Run
         uses: ./.github/actions/relay
         with:
+          routine: ${{ inputs.routine }}
           credentials_json: ${{ secrets.CREDENTIALS_JSON }}
           telegram_bot_token: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           telegram_chat_id: ${{ secrets.TELEGRAM_CHAT_ID }}
