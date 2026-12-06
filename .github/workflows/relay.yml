@@ -10,6 +10,10 @@ on:
         description: "Start the maintenance session if the run needs one (turn off when a session dispatched this run)"
         type: boolean
         default: true
+      steps:
+        description: "Steps to run: all, or a comma list of capsule, roulette, comment, post, trivia"
+        type: string
+        default: "all"
 
 permissions:
   contents: write
@@ -39,6 +43,7 @@ jobs:
         uses: ./.github/actions/relay
         with:
           routine: ${{ inputs.routine }}
+          relay_steps: ${{ inputs.steps }}
           credentials_json: ${{ secrets.CREDENTIALS_JSON }}
           telegram_bot_token: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           telegram_chat_id: ${{ secrets.TELEGRAM_CHAT_ID }}
