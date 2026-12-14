@@ -28,7 +28,7 @@ concurrency:
 jobs:
   seminar-block:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 35
 
     steps:
       # Check out the branch tip at job start, not the commit at dispatch time:
