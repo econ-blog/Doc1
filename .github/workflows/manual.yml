@@ -35,7 +35,7 @@ on:
         type: boolean
         default: true
       steps:
-        description: "Steps to run: all, or a comma list of capsule, roulette, comment, post, trivia (task relay only)"
+        description: "Steps to run: all, or a comma list of checkin, capsule, roulette, comment, post, trivia (task relay only)"
         type: string
         default: "all"
 
